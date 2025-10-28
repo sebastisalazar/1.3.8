@@ -87,3 +87,122 @@ let objPersona={
     }
 
     console.log("Edad actual: "+objPersona.calcularEdad());
+
+
+/**6. Objeto Coche
+Enunciado:
+Crea un objeto llamado coche con las propiedades marca, modelo, año y velocidadActual. Añade un método acelerar que incremente la velocidad actual en 10 unidades y otro método frenar que disminuya la velocidad actual en 10 unidades. Asegúrate de que la velocidad no sea negativa. */
+
+let coche={
+        marca:"Toyota",
+        modelo:"Yaris",
+        anio:2025,
+        velocidadActual:100,
+
+        acelerar:()=> coche.velocidadActual+=10,
+
+        frenar:()=> coche.velocidadActual<=0?
+        coche.velocidadActual=0:coche.velocidadActual-=10
+        
+}
+
+console.log(coche);
+console.log("Velocidad actual: "+coche.velocidadActual);
+
+//FRENANDO
+coche.frenar();
+console.log("Frenando.. velocidad actual: "+coche.velocidadActual);
+
+
+coche.frenar();
+coche.frenar();
+coche.frenar();
+coche.frenar();
+coche.frenar();
+coche.frenar();
+coche.frenar();
+coche.frenar();
+coche.frenar();
+coche.frenar();
+console.log("Frenando x 10.. velocidad actual: "+coche.velocidadActual);
+
+//ACELERANDO DOS VECES
+coche.acelerar();
+coche.acelerar();
+console.log("Acelerando X 2.. velocidad actual: "+coche.velocidadActual);
+
+
+/**7. Recorrer un objeto
+Enunciado:
+Crea un objeto producto con las propiedades nombre, precio, cantidad. Usa un ciclo for...in para imprimir todas las propiedades y sus valores. */
+
+let producto={
+        nombre:"Platano",
+        precio:0.5,
+        cantidad:20,
+      }
+
+      console.log("Imprimiendo detalles del producto")
+      for (atributo in producto) {
+
+        console.log(producto[atributo]);
+      }
+
+/**
+ * 8. Contar propiedades
+Enunciado:
+Crea un objeto animal con al menos cinco propiedades. Luego, escribe una función que cuente y devuelva el número de propiedades que tiene el objeto.
+ */
+
+let animal={
+        tipo:"Perro",
+        patas:4,
+        domestico:true,
+        cola:true,
+        edad:12
+}
+
+function contarPropiedades(animal){
+  let numAttr=0;
+  
+      for (atributo in animal) {
+        numAttr++;
+        console.log("contando propiedades..")
+      }
+  return numAttr;
+}
+
+console.log("Numero total de atributos es:"+ contarPropiedades(animal));
+
+
+/**9. Objeto dentro de otro objeto
+Enunciado:
+Crea un objeto empresa que tenga las propiedades nombre y direccion. La propiedad direccion debe ser otro objeto con calle, ciudad, y codigoPostal. Luego, accede a las propiedades del objeto anidado e imprímelas. */
+
+
+let empresa={
+        nombre:"TB",
+        direccion:{
+          calle:"Elcano kalea 9",
+          ciudad: "Bilbao",
+          codigoPostal: "489003"
+        }     
+}
+
+for (const atributo in empresa) {
+  
+  //Si el atributo iterado es un objeto
+    if(typeof empresa[atributo] ==="object"){
+      //entra en for para imprimir sus atributos
+      for (const detalle in empresa[atributo]) {
+        console.log(empresa[atributo][detalle]);
+      }
+
+      //si no es objeto imprime el valor
+    }else{
+      console.log(empresa[atributo]);
+    }
+  
+}
+
+      
